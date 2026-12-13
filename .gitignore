@@ -1,1 +1,29 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment — never commit real secrets
+.env
+.env.*
+!.env.example
+
+# TypeScript / build artefacts
+*.tsbuildinfo
+next-env.d.ts
+
+# Prisma local databases
+*.db
+*.db-journal
+prisma/*.db
+
+# Logs & coverage
+*.log
+coverage/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
