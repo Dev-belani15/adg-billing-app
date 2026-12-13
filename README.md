@@ -1,6 +1,12 @@
 # Zyden Retail ERP & POS (Project: ADG)
 ### Production-Grade Indian Retail Billing, Live Multi-Counter Inventory & GST Compliance Platform
 
+![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
+![GST](https://img.shields.io/badge/GST-Compliant-success)
+![POS](https://img.shields.io/badge/Retail-POS%20%26%20ERP-blue)
+
 Designed and engineered for **Zyden IT Solutions** to empower modern supermarket chains, FMCG retailers, and department stores to bill customers faster, maintain real-time inventory across multiple counters, eliminate cashier stock discrepancies, and generate GST-compliant invoices and tax returns.
 
 ---
