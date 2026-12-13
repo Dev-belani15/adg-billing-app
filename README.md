@@ -244,3 +244,6 @@ pg_restore -U zyden -h localhost -d zyden_retail_erp -v -c "/var/backups/zyden-e
 
 ## ⚖️ License & Copyright
 Developed for **Zyden IT Solutions**. All business workflows, database schemas, and architectural patterns are engineered according to the Indian Retail ERP & POS specification.
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
