@@ -32,5 +32,8 @@
     "autoprefixer": "^10.4.20",
     "prisma": "^5.21.1",
     "vitest": "^2.1.3"
-  }
+  },
+  "description": "Indian retail POS & ERP with multi-counter checkout, barcode scanning, real-time stock ledger and GST billing — Next.js, TypeScript & Prisma.",
+  "keywords": ["pos", "erp", "gst", "billing", "retail", "nextjs", "typescript", "prisma", "inventory"],
+  "author": "Dev Belani"
 }
