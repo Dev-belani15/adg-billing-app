@@ -27,3 +27,16 @@ coverage/
 .DS_Store
 .idea/
 .vscode/
+
+# Runtime data and SQLite sidecar files
+/prisma/data/held-bills.json
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
