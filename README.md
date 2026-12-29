@@ -1,5 +1,7 @@
 # ADG — Zyden Retail ERP & POS
 
+[![Build and checks](https://github.com/Dev-belani15/adg-billing-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Dev-belani15/adg-billing-app/actions/workflows/ci.yml)
+
 **Multi-counter retail billing, inventory, GST workflows and store operations.**
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
@@ -241,3 +243,6 @@ Developed for **Zyden IT Solutions**. All business workflows, database schemas, 
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
+## Project guidelines
+
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
