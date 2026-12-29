@@ -10,8 +10,9 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DATABASE_URL=postgresql://zyden:zyden_secure_pass@postgres:5432/zyden_retail_erp?schema=public
-      - NEXTAUTH_SECRET=zyden-super-secure-jwt-secret-key-32chars
+      - DATABASE_URL=${DATABASE_URL:?Set DATABASE_URL in your environment}
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:?Set NEXTAUTH_SECRET in your environment}
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in your environment}
       - NEXTAUTH_URL=http://localhost:3000
       - NODE_ENV=production
     depends_on:
@@ -26,7 +27,7 @@ services:
     restart: always
     environment:
       POSTGRES_USER: zyden
-      POSTGRES_PASSWORD: zyden_secure_pass
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment}"
       POSTGRES_DB: zyden_retail_erp
     ports:
       - "5432:5432"

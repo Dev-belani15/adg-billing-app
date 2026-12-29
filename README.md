@@ -122,14 +122,17 @@ All demo accounts use password: `admin123`
 - npm or pnpm
 
 ### Quick Setup (Zero-Dependency SQLite Mode)
-The application comes pre-configured with a local SQLite database (`prisma/dev.db`), allowing you to get up and running without installing or configuring external database servers.
+The application uses a local SQLite database for development. Database files are deliberately excluded from Git; create a fresh database and seed only disposable demo data.
 
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Generate Prisma Client
+# 2. Configure the environment and initialize an empty local database
+cp .env.example .env
+# Replace the JWT_SECRET placeholder with a unique secret before use.
 npx prisma generate
+npx prisma db push
 
 # 3. Seed demo data (2 branches, 4 counters, 12 FMCG products, shifts, invoices)
 node prisma/seed.js
@@ -144,9 +147,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. The applica
 
 ## 🐳 Production Deployment with Docker & PostgreSQL
 
-For enterprise production deployments with managed PostgreSQL:
+The Docker configuration requires explicit deployment secrets. The checked-in Prisma schema currently uses SQLite; migrating to PostgreSQL requires a separately tested schema and data migration before using this deployment path.
 
-1. Copy the environment file and update the database URL:
+1. Copy the environment file, configure the correct database URL, and replace the JWT_SECRET, NEXTAUTH_SECRET, and POSTGRES_PASSWORD placeholders with unique values. Never deploy the example values:
 ```bash
 cp .env.example .env
 ```
@@ -156,11 +159,7 @@ cp .env.example .env
 docker-compose up --build -d
 ```
 
-3. Run migrations and seed data in the container:
-```bash
-docker exec -it zyden-retail-erp npx prisma migrate deploy
-docker exec -it zyden-retail-erp node prisma/seed.js
-```
+3. Once a PostgreSQL schema and migrations have been prepared and verified, apply the migrations. Do not run development seed scripts against production data.
 
 ---
 
