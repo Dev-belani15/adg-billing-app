@@ -1,17 +1,18 @@
-# Zyden Retail ERP & POS (Project: ADG)
-### Production-Grade Indian Retail Billing, Live Multi-Counter Inventory & GST Compliance Platform
+# ADG — Zyden Retail ERP & POS
+
+**Multi-counter retail billing, inventory, GST workflows and store operations.**
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
-![GST](https://img.shields.io/badge/GST-Compliant-success)
+![GST](https://img.shields.io/badge/GST-Workflows-success)
 ![POS](https://img.shields.io/badge/Retail-POS%20%26%20ERP-blue)
 
-Designed and engineered for **Zyden IT Solutions** to empower modern supermarket chains, FMCG retailers, and department stores to bill customers faster, maintain real-time inventory across multiple counters, eliminate cashier stock discrepancies, and generate GST-compliant invoices and tax returns.
+Designed for **Zyden IT Solutions**, ADG brings point-of-sale, inventory, procurement and Indian GST workflows into one application for retailers. It is a development project; validate accounting, tax treatment, access controls and deployment configuration before production use.
 
 ---
 
-## 🌟 Executive Summary & Key Highlights
+## Features
 
 - **4 High-Speed Simultaneous Counters**: Designed for peak retail throughput with shared, real-time authoritative stock ledger locking.
 - **Indian GST Engine**: Dynamic calculation of CGST (50%), SGST (50%), and IGST (100%), HSN/SAC summary aggregation, B2B/B2C invoice classification, and export-ready GSTR-1 & GSTR-3B schedules.
@@ -27,7 +28,7 @@ Designed and engineered for **Zyden IT Solutions** to empower modern supermarket
 
 ---
 
-## 🏛️ System Architecture
+## Architecture
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -64,25 +65,15 @@ Designed and engineered for **Zyden IT Solutions** to empower modern supermarket
 
 ---
 
-## 🔑 Demo Accounts & Pre-Configured Roles
+## Demo environment & user roles
 
-All demo accounts use password: `admin123`
+The development seed creates example role accounts and store records for local testing. Use them only in a disposable local database. Never deploy demo credentials or test records. Set unique credentials for production users and keep all data and database backups out of Git.
 
-| Role | Email | Name | Permitted Capabilities |
-|---|---|---|---|
-| **Business Owner** | `owner@zyden.com` | Aditya Sharma | Full administrative, financial, GST, profit reports, settings, and staff management |
-| **Store Manager** | `manager@zyden.com` | Rajesh Verma | Daily operations, stock adjustments, shift closing, return approvals |
-| **Cashier 1** | `cashier1@zyden.com` | Priya Singh | Counter 1 POS billing, barcode scanning, shift opening/closing |
-| **Cashier 2** | `cashier2@zyden.com` | Rohan Patel | Counter 2 POS billing, cash collection, customer lookup |
-| **Storekeeper / Inventory** | `storekeeper@zyden.com` | Suresh Kumar | Goods receiving (GRN), stock counts, barcode printing, batch tracking |
-| **Accountant** | `accountant@zyden.com` | Neha Gupta | GST reporting (GSTR-1/3B), expense cashbook, supplier payments, audit logs |
-| **Auditor (Read-Only)** | `auditor@zyden.com` | Amit Trivedi | Read-only inspection of stock ledger, invoices, shifts, and security logs |
-
-> **Quick Switcher**: Click on the user profile badge at the top-right corner of any screen to test different roles on the fly without logging out.
+Roles include administrative, manager, inventory, and counter/cashier workflows. The development profile switcher is intended for testing different roles.
 
 ---
 
-## 🖥️ Screen Directory & Workflow Map (28 Implemented Screens)
+## Screen directory & workflow map
 
 1. **POS Billing Terminal** (`/pos`): Rapid checkout interface with counter selector (1-4), live USB barcode listener, quick-pick category grid, line discounts, split tender, and instant 80mm thermal receipt generator.
 2. **Held-Bill Manager** (`/pos/held-bills`): Suspended cart manager allowing cashiers to park pending customer carts and recall them to any counter.
@@ -115,7 +106,7 @@ All demo accounts use password: `admin123`
 
 ---
 
-## 🚀 Getting Started & Local Development
+## Getting started
 
 ### Prerequisites
 - Node.js 18.x or 20.x (Recommended: v20 LTS)
@@ -145,7 +136,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. The applica
 
 ---
 
-## 🐳 Production Deployment with Docker & PostgreSQL
+## Docker & PostgreSQL deployment notes
 
 The Docker configuration requires explicit deployment secrets. The checked-in Prisma schema currently uses SQLite; migrating to PostgreSQL requires a separately tested schema and data migration before using this deployment path.
 
@@ -163,7 +154,7 @@ docker-compose up --build -d
 
 ---
 
-## 🧪 Automated Testing
+## Automated testing
 
 The platform includes comprehensive automated test suites covering tax algorithms, atomic stock decrements, and POS checkout workflows:
 
@@ -190,7 +181,7 @@ npm run test
 
 ---
 
-## 🖨️ Hardware & Barcode Scanner Setup Guide
+## Hardware setup
 
 ### 1. USB Barcode Scanners (Honeywell, Zebra, TVS, Datalogic)
 - The POS terminal utilizes a global keyboard input listener.
@@ -207,7 +198,9 @@ npm run test
 
 ---
 
-## 📜 Indian GST Compliance Checklist
+## Implemented GST workflows
+
+This checklist describes application features, not legal or tax certification. Validate applicable tax rules and filing formats before relying on the system.
 
 - [x] **GSTIN Validation**: Format `27AABCZ1234F1Z5` validated for 15-character structure.
 - [x] **Place of Supply Logic**: Compared against store state (`27-Maharashtra`) to accurately decide CGST/SGST vs IGST.
@@ -219,7 +212,9 @@ npm run test
 
 ---
 
-## 💾 Database Backup & Disaster Recovery
+## Database backup & recovery
+
+These PostgreSQL commands are reference procedures for a future verified PostgreSQL deployment. Protect backup files, test restore procedures on an isolated database, and retain backups outside the repository.
 
 ### Automated Backup Script (PostgreSQL)
 ```bash
@@ -241,7 +236,7 @@ pg_restore -U zyden -h localhost -d zyden_retail_erp -v -c "/var/backups/zyden-e
 
 ---
 
-## ⚖️ License & Copyright
+## License & copyright
 Developed for **Zyden IT Solutions**. All business workflows, database schemas, and architectural patterns are engineered according to the Indian Retail ERP & POS specification.
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
